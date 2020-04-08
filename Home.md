@@ -1,4 +1,4 @@
-const mockSleep = [
+`const mockSleep = [
   {
     date: "2019-06-10",
     asleep: {
@@ -86,4 +86,4 @@ Highcharts.chart('container', {
     }
   ]
 });
-
+`
