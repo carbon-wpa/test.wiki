@@ -1,33 +1,4 @@
-`const mockSleep = [
-  {
-    date: "2019-06-10",
-    asleep: {
-    startTime: "2019-06-09T19:00:00Z",
-     endTime: "2019-06-10T023:07:07Z",
-     hours: 8
-     },
-    inBed: {
-      startTime: "2019-06-08T20:00:00Z",
-      endTime: "2019-06-09T03:07:07Z",
-      hours: 7
-    }
-  }]
-  
-const sleep1 = obj => {
-  return obj.map(({ date, inBed }) => {
-    const { startTime, endTime } = inBed;
-
-    const xAxisPosition = new Date(date).getTime();
-    const start = new Date(startTime).getTime();
-    const end = new Date(endTime).getTime();
-
-    return [start, end];
-  });
-};
-
-Highcharts.chart('container', {
-
-  chart: {
+chart: {
     type: 'columnrange',
     inverted: true
   },
@@ -82,8 +53,9 @@ Highcharts.chart('container', {
     {
       type: "columnrange",
       color: "red",
-      data: sleep1(mockSleep)
+      data: [
+[new Date("2019-06-09T19:00:00Z").getTime(), new Date("2019-06-10T023:07:07").getTime()],
+[new Date("2019-06-08T20:00:00Z").getTime(), new Date("2019-06-09T03:07:07Z").getTime()]
+]
     }
   ]
-});
-`
