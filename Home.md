@@ -1,61 +1,35 @@
-chart: {
-    type: 'columnrange',
-    inverted: true
+Highcharts.chart('container', {
+  chart: {
+    type: 'column'
   },
-  
   title: {
-    text: "Sleep vs Activity"
+    text: 'Stacked bar chart'
   },
-
+  xAxis: {
+    categories: ['Apples', 'Oranges', 'Pears', 'Grapes', 'Bananas']
+  },
   yAxis: {
-    opposite: false,
-    type: "datetime",
-    tickmarkPlacement: "on",
-    tickInterval: 3600 * 1000,
-    dateTimeLabelFormats: {
-      second: "%H:%M:%S",
-      minute: "%H:%M:%S",
-      hour: "%H:%M:%S",
-      day: "%H:%M:%S",
-      week: "%H:%M:%S",
-      month: "%H:%M:%S",
-      year: "%H:%M:%S"
-    },
-    labels: {
-      formatter: function() {
-        return Highcharts.dateFormat("%H:%M %p", this.value);
-      }
+    min: 0,
+    title: {
+      text: 'Total fruit consumption'
     }
   },
-
-
-     xAxis: {
-    categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-  },
-   
-
   legend: {
-    enabled: false
+    reversed: true
   },
-
   plotOptions: {
     series: {
-      pointWidth: 30
+      stacking: 'normal'
     }
   },
-
- tooltip: {
-    valueSuffix: '°C'
-  },
-
-  series: [
-    {
-      type: "columnrange",
-      color: "red",
-      data: [
-[new Date("2019-06-09T19:00:00Z").getTime(), new Date("2019-06-10T023:07:07").getTime()],
-[new Date("2019-06-08T20:00:00Z").getTime(), new Date("2019-06-09T03:07:07Z").getTime()]
-]
-    }
-  ]
+  series: [{
+    name: 'John',
+    data: [5, 3, 4, 7, 2]
+  }, {
+    name: 'Jane',
+    data: [2, 2, 3, 2, 1]
+  }, {
+    name: 'Joe',
+    data: [3, 4, 4, 2, 5]
+  }]
+});
